@@ -312,3 +312,5 @@ a.fcon:hover .fcon-valeur { color: var(--accent); }
   .refonte-duo { grid-template-columns: 1fr; gap: var(--sp-5); margin-top: var(--sp-8); }
   .refonte-fleche { margin: 0 auto; width: 40px; height: 40px; transform: rotate(90deg); }
 }
+/* Avant / après Nathan : les deux captures au même format 16/9, cadrées en haut */
+.before-after--nathan .refonte-ecran img { aspect-ratio: 16 / 9; object-position: top center; }
