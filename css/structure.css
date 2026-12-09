@@ -294,7 +294,6 @@ a.fcon:hover .fcon-valeur { color: var(--accent); }
   background: var(--bg-elev);
   box-shadow: 0 26px 60px -36px rgba(20, 20, 20, 0.45);
 }
-.refonte-ecran--nouveau { box-shadow: 0 0 0 3px var(--accent), 0 30px 70px -34px rgba(29, 111, 196, 0.45); border-color: transparent; border-top-color: #E9E5DA; }
 .refonte-ecran img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
 .refonte-cap figcaption { font-family: var(--font-display); font-weight: 600; font-size: 1.05rem; color: var(--text-dim); }
 .refonte-cap:last-child figcaption { color: var(--accent); }
