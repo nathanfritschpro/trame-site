@@ -5,7 +5,7 @@ import os
 import re
 
 ICI = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-ORDRE = ["tokens", "base", "components", "pages", "v8"]
+ORDRE = ["tokens", "base", "components", "pages", "v8", "structure"]
 
 
 def reduire(css):

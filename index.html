@@ -29,7 +29,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="/css/site.min.css?v=8.99">
+<link rel="stylesheet" href="/css/site.min.css?v=9.00">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -168,14 +168,22 @@
 <body>
 
 <!-- ============ HEADER (smart-hide) ============ -->
-<header class="header header--v8" id="site-header">
+<header class="header header--v8 header--v9" id="site-header">
   <a href="/" class="brand-logo">Vera Studio<span class="dot">.</span></a>
   <nav class="nav" aria-label="Principale">
+    <div class="nav-item--dropdown">
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="menu-services">Services
+        <svg class="nav-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="nav-dropdown" id="menu-services">
+        <a href="/services/sites-internet.html"><span class="nd-nom">Sites internet</span><span class="nd-desc">Vitrine ou boutique en ligne</span></a>
+        <a href="/services/applications.html"><span class="nd-nom">Applications métier</span><span class="nd-desc">L'outil sur mesure</span></a>
+        <a href="/services/seo.html"><span class="nd-nom">SEO local et cartes NFC</span><span class="nd-desc">Être trouvé sur Google</span></a>
+        <a href="/services/motion-design.html"><span class="nd-nom">Vidéo motion design</span><span class="nd-desc">Dès 100 €</span></a>
+      </div>
+    </div>
     <a href="/portfolio.html">Réalisations</a>
-    <a href="/services/sites-internet.html">Sites internet</a>
-    <a href="/services/applications.html">Applications métier</a>
-    <a href="/services/seo.html">SEO local</a>
-    <a href="/services/motion-design.html">Motion design</a>
+    <a href="/formules.html">Packs</a>
     <a href="/contact.html">Contact</a>
   </nav>
   <div class="header-cta">
@@ -191,11 +199,14 @@
 
 <div class="mobile-nav" id="mobile-nav">
   <ul>
-    <li><a href="/portfolio.html">Réalisations</a></li>
+    <li class="mn-titre">Services</li>
     <li><a href="/services/sites-internet.html">Sites internet</a></li>
     <li><a href="/services/applications.html">Applications métier</a></li>
-    <li><a href="/services/seo.html">SEO local</a></li>
+    <li><a href="/services/seo.html">SEO local et cartes NFC</a></li>
     <li><a href="/services/motion-design.html">Vidéo motion design</a></li>
+    <li class="mn-titre">Le studio</li>
+    <li><a href="/portfolio.html">Réalisations</a></li>
+    <li><a href="/formules.html">Packs tout compris</a></li>
     <li><a href="/contact.html">Contact</a></li>
     <li><a href="https://www.instagram.com/verastudio.fr/" target="_blank" rel="noopener" class="mn-insta">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="20" height="20"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
@@ -217,48 +228,41 @@
     <p class="hero-v8-sub reveal reveal-delay-2">
       On crée le site, l'application et la visibilité dont vous avez besoin pour faire évoluer votre activité.
     </p>
-    <div class="hero-v8-ctas reveal reveal-delay-3">
-      <a href="/portfolio.html" class="btn btn-primary btn-lg">Voir nos réalisations
-        <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
-      </a>
-      <a href="#contact" class="btn btn-ghost btn-lg">Nous écrire</a>
-    </div>
+    <form class="rappel reveal reveal-delay-3" data-endpoint="https://formspree.io/f/xoeqnjnn" novalidate>
+      <label class="rappel-label" for="rappel-tel">Un projet&nbsp;? Laissez votre numéro.</label>
+      <div class="rappel-ligne">
+        <input type="tel" id="rappel-tel" name="telephone" autocomplete="tel" inputmode="tel" placeholder="Votre numéro de téléphone" required aria-required="true">
+        <button type="submit" class="btn btn-primary"><span class="btn-label">On vous rappelle</span>
+          <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+      <p class="rappel-msg" role="status" aria-live="polite"></p>
+    </form>
+    <p class="rappel-ou reveal reveal-delay-3">Rappel dans la journée, sans engagement · <a href="/portfolio.html">Voir nos réalisations</a></p>
 
-    <div class="hero-index reveal reveal-delay-3" aria-label="Nos quatre métiers">
-      <a href="/services/sites-internet.html" class="hero-index-row">
-        <span class="hero-index-num">01</span>
-        <span class="hero-index-name">Sites internet</span>
-        <span class="hero-index-tag">Vitrine ou boutique, mobile et rapide</span>
-        <span class="hero-index-go" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
-        </span>
+    <nav class="services-cartes reveal reveal-delay-3" aria-label="Nos quatre métiers">
+      <a href="/services/sites-internet.html" class="sc">
+        <span class="sc-icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span>
+        <span class="sc-nom">Sites internet</span>
+        <span class="sc-desc">Vitrine ou boutique, mobile et rapide</span>
       </a>
-      <a href="/services/applications.html" class="hero-index-row">
-        <span class="hero-index-num">02</span>
-        <span class="hero-index-name">Applications métier</span>
-        <span class="hero-index-tag">L'outil sur mesure qui remplace vos tableurs</span>
-        <span class="hero-index-go" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
-        </span>
+      <a href="/services/applications.html" class="sc">
+        <span class="sc-icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span>
+        <span class="sc-nom">Applications métier</span>
+        <span class="sc-desc">L'outil sur mesure qui remplace vos tableurs</span>
       </a>
-      <a href="/services/seo.html" class="hero-index-row">
-        <span class="hero-index-num">03</span>
-        <span class="hero-index-name">SEO local et cartes NFC</span>
-        <span class="hero-index-tag">Fiche Google, avis récoltés d'un geste, visibilité locale</span>
-        <span class="hero-index-go" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
-        </span>
+      <a href="/services/seo.html" class="sc">
+        <span class="sc-icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></span>
+        <span class="sc-nom">SEO local et cartes NFC</span>
+        <span class="sc-desc">Fiche Google et avis récoltés d'un geste</span>
       </a>
-      <a href="/services/motion-design.html" class="hero-index-row">
-        <span class="hero-index-num">04</span>
-        <span class="hero-index-name">Vidéo motion design</span>
-        <span class="hero-index-tag">Dès 100 €, offerte avec votre site ou votre application</span>
-        <span class="hero-index-go" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
-        </span>
+      <a href="/services/motion-design.html" class="sc">
+        <span class="sc-icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M10 9l5 3-5 3z"/></svg></span>
+        <span class="sc-nom">Vidéo motion design</span>
+        <span class="sc-desc">Dès 100 €, offerte avec votre site</span>
       </a>
-</div>
-    </div>
+    </nav>
+  </div>
 </section>
 
 <!-- ============ BANDEAU PROMESSES (V8.9 · deux bandes croisées style tmoo) ============ -->
@@ -314,195 +318,6 @@
   </div>
 </section>
 
-<!-- ============ RÉALISATIONS (V8.9 · titre concis + ghost text mobile au scroll) ============ -->
-<section class="works" id="travail">
-  <div class="works-head works-head--v3 reveal">
-    <div class="works-head-title">
-      <h2>Le travail, <span class="accent">d'abord</span>.</h2>
-    </div>
-    <div class="works-head-ghost" aria-hidden="true">
-      <span class="works-ghost-text" id="works-ghost">réalisations</span>
-    </div>
-  </div>
-
-  <!-- Track wrapper : sur mobile devient un carousel horizontal a swipe -->
-  <div class="works-track">
-  <!-- Carte 1 · Nathan Photo -->
-  <article class="work-card reveal">
-    <div class="work-mockup">
-      <div class="mockup mockup--lg">
-        <div class="mockup-frame">
-          <div class="mockup-topbar">
-            <span></span><span></span><span></span>
-            <span class="mockup-url">nathanfritsch.com</span>
-          </div>
-          <div class="mockup-body mockup-body--lg" data-project="Nathan Photo">
-            <span class="mockup-brand">Nathan Photo</span>
-            <span class="mockup-desc">Portfolio photographe</span>
-            <span class="mockup-cta">Voir les séries</span>
-          </div>
-        </div>
-      </div>
-      <div class="mockup-phone">
-        <div class="mockup-phone-frame">
-          <div class="mockup-phone-notch"></div>
-          <div class="mockup-phone-body" data-project="Nathan Photo">
-            <span class="mockup-brand">Nathan Photo</span>
-          </div>
-        </div>
-      </div>
-      <a class="work-domain" href="/projets/nathan-photo.html">nathanfritsch.com <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
-    </div>
-    <div class="work-meta">
-      <h3>Nathan Photo</h3>
-      <p>Portfolio silencieux, où la photo raconte. Chargement instantané, mise en avant des séries.</p>
-    </div>
-  </article>
-
-  <!-- Carte 2 · Kizami Paris (boutique Shopify) -->
-  <article class="work-card work-card--reverse reveal">
-    <div class="work-mockup">
-      <div class="mockup mockup--lg">
-        <div class="mockup-frame">
-          <div class="mockup-topbar">
-            <span></span><span></span><span></span>
-            <span class="mockup-url">kizami-paris.com</span>
-          </div>
-          <div class="mockup-body mockup-body--lg" data-project="Kizami Paris">
-            <span class="mockup-brand">Kizami Paris</span>
-            <span class="mockup-desc">Couteaux japonais · Boutique en ligne</span>
-            <span class="mockup-cta">Découvrir la boutique</span>
-          </div>
-        </div>
-      </div>
-      <div class="mockup-phone">
-        <div class="mockup-phone-frame">
-          <div class="mockup-phone-notch"></div>
-          <div class="mockup-phone-body" data-project="Kizami Paris">
-            <span class="mockup-brand">Kizami Paris</span>
-          </div>
-        </div>
-      </div>
-      <a class="work-domain" href="/projets/kizami-paris.html">kizami-paris.com <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
-    </div>
-    <div class="work-meta">
-      <span class="work-kind">◆ E-commerce</span>
-      <h3>Kizami Paris</h3>
-      <p>Site e-commerce réalisé avec Shopify. Back-end, front-end et UI/UX réalisés par le studio. Ouverture de la boutique prochainement.</p>
-    </div>
-  </article>
-
-  <!-- Carte 3 · Clair & Net -->
-  <article class="work-card reveal">
-    <div class="work-mockup">
-      <div class="mockup mockup--lg">
-        <div class="mockup-frame">
-          <div class="mockup-topbar">
-            <span></span><span></span><span></span>
-            <span class="mockup-url">cnet77.fr</span>
-          </div>
-          <div class="mockup-body mockup-body--lg" data-project="Clair &amp; Net">
-            <span class="mockup-brand">Clair &amp; Net</span>
-            <span class="mockup-desc">Ménage à domicile</span>
-            <span class="mockup-cta">Devis en ligne</span>
-          </div>
-        </div>
-      </div>
-      <div class="mockup-phone">
-        <div class="mockup-phone-frame">
-          <div class="mockup-phone-notch"></div>
-          <div class="mockup-phone-body" data-project="Clair &amp; Net">
-            <span class="mockup-brand">Clair &amp; Net</span>
-          </div>
-        </div>
-      </div>
-      <a class="work-domain" href="/projets/clair-net.html">cnet77.fr <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
-    </div>
-    <div class="work-meta">
-      <h3>Clair &amp; Net</h3>
-      <p>Un site qui rassure et qui convertit, pensé pour transformer les visites en devis remplis. Et un travail de SEO local pour être trouvé dans son secteur.</p>
-      <!-- Résultats SEO à ajouter ici, avec des chiffres réels uniquement -->
-    </div>
-  </article>
-
-  <!-- Carte 4 · Photographe de football -->
-  <article class="work-card work-card--reverse work-card--titre-long reveal">
-    <div class="work-mockup">
-      <div class="mockup mockup--lg">
-        <div class="mockup-frame">
-          <div class="mockup-topbar">
-            <span></span><span></span><span></span>
-            <span class="mockup-url">manonfritsch.fr</span>
-          </div>
-          <div class="mockup-body mockup-body--lg" data-project="Photographe football">
-            <span class="mockup-brand">Photographe de football</span>
-            <span class="mockup-desc">Seine-et-Marne et Île-de-France</span>
-            <span class="mockup-cta">Voir les reportages</span>
-          </div>
-        </div>
-      </div>
-      <div class="mockup-phone">
-        <div class="mockup-phone-frame">
-          <div class="mockup-phone-notch"></div>
-          <div class="mockup-phone-body" data-project="Photographe football">
-            <span class="mockup-brand">Photographe de football</span>
-          </div>
-        </div>
-      </div>
-      <a class="work-domain" href="/projets/photographe-football.html">manonfritsch.fr <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
-    </div>
-    <div class="work-meta">
-      <span class="work-kind">◆ Site vitrine · Projet en cours</span>
-      <h3>Photographe de football</h3>
-      <p>Un site vitrine pour une photographe de football en Seine-et-Marne et Île-de-France : reportages de matchs, offres pour les clubs, contact direct.</p>
-    </div>
-  </article>
-
-  <!-- Carte 5 · Villa Nikita -->
-  <article class="work-card reveal">
-    <div class="work-mockup">
-      <div class="mockup mockup--lg">
-        <div class="mockup-frame">
-          <div class="mockup-topbar">
-            <span></span><span></span><span></span>
-            <span class="mockup-url">villa-nikita</span>
-          </div>
-          <div class="mockup-body mockup-body--lg" data-project="Villa Nikita">
-            <span class="mockup-brand">Villa Nikita</span>
-            <span class="mockup-desc">Location saisonnière · Gironde</span>
-            <span class="mockup-cta">Réserver</span>
-          </div>
-        </div>
-      </div>
-      <div class="mockup-phone">
-        <div class="mockup-phone-frame">
-          <div class="mockup-phone-notch"></div>
-          <div class="mockup-phone-body" data-project="Villa Nikita">
-            <span class="mockup-brand">Villa Nikita</span>
-          </div>
-        </div>
-      </div>
-      <a class="work-domain" href="/projets/villa-nikita.html">villa-nikita <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
-    </div>
-    <div class="work-meta">
-      <h3>Villa Nikita</h3>
-      <p>Une maison de vacances à Lacanau Océan : photos, vidéo, disponibilités et réservation en ligne. Site en cours de finition.</p>
-    </div>
-  </article>
-
-  </div><!-- /.works-track -->
-
-  <div class="works-cta works-cta--v2 reveal">
-    <a href="/portfolio.html" class="btn btn-primary btn-lg">Voir toutes les réalisations
-      <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
-    </a>
-    <a href="#contact" class="btn btn-ghost btn-lg">Nous envoyer un message
-      <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
-    </a>
-  </div>
-</section>
-
-<hr class="section-divider" aria-hidden="true">
 
 <!-- ============ SIGNATURE V3 (positionnement · 2 colonnes) ============ -->
 <section class="signature signature--v3">
@@ -575,42 +390,6 @@
       </li>
     </ol>
 
-  </div>
-</section>
-
-<!-- ============ AVANT / APRÈS (Clair & Net) ============ -->
-<section class="before-after">
-  <div class="section-ghost" aria-hidden="true">
-    <span class="works-ghost-text">avant / après</span>
-  </div>
-  <div class="before-after-inner">
-    <span class="eyebrow reveal">◆ Refonte, en vrai</span>
-    <h2 class="reveal reveal-delay-1">Une refonte, ça <span class="accent">change tout</span>.</h2>
-    <p class="ba-lead reveal reveal-delay-2">Glissez la poignée pour voir la transformation du site Clair &amp; Net.</p>
-
-    <div class="ba-slider reveal" data-slider>
-
-      <!-- AVANT · ancien site Clair & Net, capture d'archive (mars 2025) -->
-      <div class="ba-image ba-before">
-        <img src="/assets/tiles/clair-net-avant.jpg" alt="Ancien site de Clair &amp; Net" class="ba-shot" loading="lazy">
-      </div>
-
-      <div class="ba-image ba-after">
-        <img src="/assets/tiles/clair-net-ordi.jpg" alt="Site actuel Clair &amp; Net refait par Vera Studio" class="ba-shot">
-      </div>
-
-      <!-- Labels toujours visibles -->
-      <span class="ba-label ba-label--before">Avant</span>
-      <span class="ba-label ba-label--after">Après · Vera Studio</span>
-      <div class="ba-handle" aria-label="Glissez pour comparer" role="slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" tabindex="0">
-        <span class="ba-handle-line"></span>
-        <span class="ba-handle-grip">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6l-4 6 4 6M16 6l4 6-4 6"/></svg>
-        </span>
-      </div>
-    </div>
-
-    <p class="ba-note reveal">Refonte complète pour Clair &amp; Net · <a href="https://cnet77.fr" target="_blank" rel="noopener">cnet77.fr</a></p>
   </div>
 </section>
 
@@ -700,6 +479,121 @@
       </article>
 
     </div>
+  </div>
+</section>
+
+<!-- ============ RÉALISATIONS (V9 · grille compacte, ordinateur + téléphone) ============ -->
+<section class="reals" id="travail">
+  <div class="reals-inner">
+    <span class="eyebrow reveal">◆ Nos réalisations</span>
+    <h2 class="reveal reveal-delay-1">Le travail, <span class="accent">d'abord</span>.</h2>
+    <div class="reals-grille">
+      <a class="real reveal" href="/projets/domiciliation-mlv.html">
+        <span class="real-ecrans" aria-hidden="true">
+          <span class="real-ordi"><img src="/assets/tiles/mini/domiciliation-mlv-ordi.jpg" alt="" loading="lazy" width="800" height="500"></span>
+          <span class="real-tel"><img src="/assets/tiles/mini/domiciliation-mlv-mobile.jpg" alt="" loading="lazy" width="260" height="563"></span>
+        </span>
+        <span class="real-nom">Domiciliation MLV</span>
+        <span class="real-genre">Site et outil de gestion</span>
+      </a>
+      <a class="real reveal" href="/projets/clair-net.html">
+        <span class="real-ecrans" aria-hidden="true">
+          <span class="real-ordi"><img src="/assets/tiles/mini/clair-net-ordi.jpg" alt="" loading="lazy" width="800" height="500"></span>
+          <span class="real-tel"><img src="/assets/tiles/mini/clair-net-mobile.jpg" alt="" loading="lazy" width="260" height="563"></span>
+        </span>
+        <span class="real-nom">Clair &amp; Net</span>
+        <span class="real-genre">Site vitrine et SEO local</span>
+      </a>
+      <a class="real reveal" href="/projets/kizami-paris.html">
+        <span class="real-ecrans" aria-hidden="true">
+          <span class="real-ordi"><img src="/assets/tiles/mini/kizami-paris-ordi.jpg" alt="" loading="lazy" width="800" height="500"></span>
+          <span class="real-tel"><img src="/assets/tiles/mini/kizami-paris-mobile.jpg" alt="" loading="lazy" width="260" height="563"></span>
+        </span>
+        <span class="real-nom">Kizami Paris</span>
+        <span class="real-genre">Boutique en ligne Shopify</span>
+      </a>
+      <a class="real reveal" href="/projets/villa-nikita.html">
+        <span class="real-ecrans" aria-hidden="true">
+          <span class="real-ordi"><img src="/assets/tiles/mini/villa-nikita-ordi.jpg" alt="" loading="lazy" width="800" height="500"></span>
+          <span class="real-tel"><img src="/assets/tiles/mini/villa-nikita-mobile.jpg" alt="" loading="lazy" width="260" height="563"></span>
+        </span>
+        <span class="real-nom">Villa Nikita</span>
+        <span class="real-genre">Site et réservation en ligne</span>
+      </a>
+      <a class="real reveal" href="/projets/nathan-photo.html">
+        <span class="real-ecrans" aria-hidden="true">
+          <span class="real-ordi"><img src="/assets/tiles/mini/nathan-photo-ordi.jpg" alt="" loading="lazy" width="800" height="500"></span>
+          <span class="real-tel"><img src="/assets/tiles/mini/nathan-photo-mobile.jpg" alt="" loading="lazy" width="260" height="563"></span>
+        </span>
+        <span class="real-nom">Nathan Photo</span>
+        <span class="real-genre">Portfolio de photographe</span>
+      </a>
+      <a class="real reveal" href="/projets/photographe-football.html">
+        <span class="real-ecrans" aria-hidden="true">
+          <span class="real-ordi"><img src="/assets/tiles/mini/photographe-football-ordi.jpg" alt="" loading="lazy" width="800" height="500"></span>
+          <span class="real-tel"><img src="/assets/tiles/mini/photographe-football-mobile.jpg" alt="" loading="lazy" width="260" height="563"></span>
+        </span>
+        <span class="real-nom">Photographe de football</span>
+        <span class="real-genre">Site vitrine</span>
+      </a>
+      <a class="real reveal" href="/projets/prospune.html">
+        <span class="real-ecrans" aria-hidden="true">
+          <span class="real-ordi"><img src="/assets/tiles/mini/prospune-ordi.jpg" alt="" loading="lazy" width="800" height="500"></span>
+          <span class="real-tel"><img src="/assets/tiles/mini/prospune-mobile.jpg" alt="" loading="lazy" width="260" height="563"></span>
+        </span>
+        <span class="real-nom">Prospune</span>
+        <span class="real-genre">Application de prospection</span>
+      </a>
+      <a class="real reveal" href="/projets/modevia.html">
+        <span class="real-ecrans" aria-hidden="true">
+          <span class="real-ordi"><img src="/assets/tiles/mini/modevia-ordi.jpg" alt="" loading="lazy" width="800" height="500"></span>
+          <span class="real-tel"><img src="/assets/tiles/mini/modevia-mobile.jpg" alt="" loading="lazy" width="260" height="563"></span>
+        </span>
+        <span class="real-nom">Modevia</span>
+        <span class="real-genre">Application métier</span>
+      </a>
+    </div>
+    <div class="reals-cta reveal">
+      <a href="/portfolio.html" class="btn btn-primary btn-lg">Voir toutes nos réalisations
+        <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ AVANT / APRÈS (Clair & Net) ============ -->
+<section class="before-after">
+  <div class="section-ghost" aria-hidden="true">
+    <span class="works-ghost-text">avant / après</span>
+  </div>
+  <div class="before-after-inner">
+    <span class="eyebrow reveal">◆ Refonte, en vrai</span>
+    <h2 class="reveal reveal-delay-1">Une refonte, ça <span class="accent">change tout</span>.</h2>
+    <p class="ba-lead reveal reveal-delay-2">Glissez la poignée pour voir la transformation du site Clair &amp; Net.</p>
+
+    <div class="ba-slider reveal" data-slider>
+
+      <!-- AVANT · ancien site Clair & Net, capture d'archive (mars 2025) -->
+      <div class="ba-image ba-before">
+        <img src="/assets/tiles/clair-net-avant.jpg" alt="Ancien site de Clair &amp; Net" class="ba-shot" loading="lazy">
+      </div>
+
+      <div class="ba-image ba-after">
+        <img src="/assets/tiles/clair-net-ordi.jpg" alt="Site actuel Clair &amp; Net refait par Vera Studio" class="ba-shot">
+      </div>
+
+      <!-- Labels toujours visibles -->
+      <span class="ba-label ba-label--before">Avant</span>
+      <span class="ba-label ba-label--after">Après · Vera Studio</span>
+      <div class="ba-handle" aria-label="Glissez pour comparer" role="slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" tabindex="0">
+        <span class="ba-handle-line"></span>
+        <span class="ba-handle-grip">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6l-4 6 4 6M16 6l4 6-4 6"/></svg>
+        </span>
+      </div>
+    </div>
+
+    <p class="ba-note reveal">Refonte complète pour Clair &amp; Net · <a href="https://cnet77.fr" target="_blank" rel="noopener">cnet77.fr</a></p>
   </div>
 </section>
 
@@ -900,16 +794,33 @@
 </section>
 
 <!-- ============ FOOTER ============ -->
-<footer class="site-footer">
+<footer class="site-footer site-footer--v9">
   <div class="wrap">
+    <div class="footer-contacts">
+      <a class="fcon" href="tel:+33651339482">
+        <span class="fcon-icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
+        <span class="fcon-valeur">06 51 33 94 82</span>
+        <span class="fcon-libelle">Notre téléphone</span>
+      </a>
+      <a class="fcon" href="mailto:contact@vera-studio.fr">
+        <span class="fcon-icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 7l-10 6L2 7"/></svg></span>
+        <span class="fcon-valeur">contact@vera-studio.fr</span>
+        <span class="fcon-libelle">Notre e-mail</span>
+      </a>
+      <div class="fcon">
+        <span class="fcon-icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
+        <span class="fcon-valeur">Bordeaux, Mérignac, Paris</span>
+        <span class="fcon-libelle">Et partout en France, à distance</span>
+      </div>
+    </div>
     <div class="footer-grid">
       <div class="footer-brand">
         <h3>Vera Studio<span class="dot">.</span></h3>
         <p>Le studio qui vous propulse au maximum de votre potentiel. Sites, applications, SEO local et vidéo.</p>
       </div>
       <div class="footer-col"><h4>Services</h4><ul><li><a href="/services/sites-internet.html">Sites internet</a></li><li><a href="/services/applications.html">Applications métier</a></li><li><a href="/services/seo.html">SEO local et cartes NFC</a></li><li><a href="/services/motion-design.html">Vidéo motion design</a></li></ul></div>
-      <div class="footer-col"><h4>Naviguer</h4><ul><li><a href="/portfolio.html">Réalisations</a></li><li><a href="/#offre">L'offre</a></li><li><a href="#faq">Questions</a></li><li><a href="#contact">Contact</a></li></ul></div>
-      <div class="footer-col"><h4>Écrire</h4><ul><li><a href="mailto:contact@vera-studio.fr">contact@vera-studio.fr</a></li><li><a href="tel:+33651339482">06 51 33 94 82</a></li><li><a href="/creation-site-internet-bordeaux.html">Bordeaux et Mérignac</a></li><li><a href="/creation-site-internet-paris.html">Paris et Île-de-France</a></li><li>Partout en France</li></ul></div>
+      <div class="footer-col"><h4>Naviguer</h4><ul><li><a href="/">Accueil</a></li><li><a href="/portfolio.html">Réalisations</a></li><li><a href="/formules.html">Packs tout compris</a></li><li><a href="/#faq">Questions</a></li><li><a href="/contact.html">Contact</a></li></ul></div>
+      <div class="footer-col"><h4>Où</h4><ul><li><a href="/creation-site-internet-bordeaux.html">Bordeaux et Mérignac</a></li><li><a href="/creation-site-internet-paris.html">Paris et Île-de-France</a></li><li>Partout en France</li></ul></div>
     </div>
     <div class="footer-social"><div class="fs-text"><span class="fs-eye">◆ Suivez-nous</span><p>Coulisses, projets et retours en direct sur Instagram.</p></div><a href="https://www.instagram.com/verastudio.fr/" target="_blank" rel="noopener" class="fs-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="20" height="20"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>@verastudio.fr</a></div><div class="footer-bottom">
       <span>Vera Studio · Bordeaux, Mérignac, Paris et Île-de-France</span>
@@ -921,5 +832,6 @@
 <script src="/js/main.js?v=8.98" defer></script>
 <script src="/js/v8.js?v=8.99" defer></script>
 <script src="/js/contact.js?v=8.89" defer></script>
+<script src="/js/rappel.js?v=9.00" defer></script>
 </body>
 </html>
