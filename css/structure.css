@@ -313,3 +313,105 @@ a.fcon:hover .fcon-valeur { color: var(--accent); }
 }
 /* Avant / après Nathan : les deux captures au même format 16/9, cadrées en haut */
 .before-after--nathan .refonte-ecran img { aspect-ratio: 16 / 9; object-position: top center; }
+
+/* ============ V9.04 · Études de cas : un même gabarit pour toutes les pages projet ============ */
+/* Une seule largeur pour toute la page : le titre, la capture et les blocs partent du même bord */
+.cas .page-hero-inner { max-width: 1200px; }
+.cas .case-cover, .cas .case-body, .cas-bloc { max-width: calc(1200px + 2 * var(--gut)); }
+.cas .case-back { display: flex; width: fit-content; }
+.cas .page-hero { padding-bottom: var(--sp-10); }
+.cas .page-hero::before, .cas .page-hero::after { display: none; }
+.cas .page-hero h1 { max-width: 18ch; }
+.cas .page-hero-desc { margin-top: var(--sp-6); text-wrap: pretty; }
+.cas .case-cover { margin: 0 auto var(--sp-16); }
+.cas .case-cover .project-window:hover { box-shadow: none; }
+.cas-note { margin: var(--sp-3) 0 0; font-size: var(--fs-sm); color: var(--text-muted); text-align: center; }
+.cas .case-body { padding-bottom: var(--sp-16); }
+.cas .case-side { position: static; }
+
+.cas-bloc { margin: 0 auto; padding: 0 var(--gut) var(--sp-20); }
+.cas-bloc > h2 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--fs-2xl);
+  line-height: var(--lh-heading);
+  letter-spacing: -0.03em;
+  margin: 0;
+  color: var(--text);
+}
+.cas-bloc > h2 .accent { color: var(--accent); }
+
+/* Chiffres : trois repères séparés par un filet */
+.cas-chiffres {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  border-block: 1px solid var(--line);
+}
+.cas-chiffres li { padding: var(--sp-8) var(--sp-6); border-left: 1px solid var(--line); }
+.cas-chiffres li:first-child { border-left: 0; padding-left: 0; }
+.cas-chiffres strong {
+  display: block;
+  font-family: var(--font-display); font-weight: 700;
+  font-size: var(--fs-2xl); line-height: 1; letter-spacing: -0.03em;
+  color: var(--text);
+}
+.cas-chiffres span { display: block; margin-top: var(--sp-3); font-size: var(--fs-sm); line-height: 1.5; color: var(--text-dim); text-wrap: pretty; }
+
+/* Étapes : mêmes cartes que le reste du site, trois par rangée */
+.cas .etapes-courtes { max-width: none; margin-top: var(--sp-8); }
+
+/* Écrans : l'ordinateur et le téléphone côte à côte */
+.cas-ecrans { display: grid; grid-template-columns: minmax(0, 1fr) 250px; gap: var(--sp-10); align-items: center; margin-top: var(--sp-8); }
+.cas-ecrans--deux { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-6); }
+.cas-ecrans figure { margin: 0; }
+.cas-ecrans figcaption { margin-top: var(--sp-3); font-size: var(--fs-sm); color: var(--text-muted); text-align: center; }
+.cas-ordi { display: block; border: 1px solid var(--line); border-top: 16px solid #E9E5DA; border-radius: 12px; overflow: hidden; background: var(--bg-elev); }
+.cas-ordi img { display: block; width: 100%; height: auto; }
+.cas-tel { max-width: 250px; margin-inline: auto; padding: 8px; border-radius: 42px; background: #141414; }
+.cas-tel-ecran { border-radius: 34px; overflow: hidden; background: var(--cas-tel-fond, #fff); }
+.cas-tel-barre { position: relative; height: 34px; display: flex; align-items: center; justify-content: space-between; padding: 4px 22px 0; font: 600 11px/1 var(--font-text); color: #141414; }
+.cas-tel-barre::after { content: ""; position: absolute; left: 50%; top: 9px; width: 68px; height: 20px; border-radius: 99px; background: #141414; transform: translateX(-50%); }
+.cas-tel-barre svg { width: 20px; height: 10px; }
+.cas-tel-ecran img { display: block; width: 100%; height: auto; }
+
+/* Choix : trois décisions, sans cadre */
+.cas-choix { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--sp-8); margin-top: var(--sp-8); }
+.cas-choix div { border-top: 2px solid var(--text); padding-top: var(--sp-5); }
+.cas-choix h3 { margin: 0 0 var(--sp-2); font-family: var(--font-display); font-size: var(--fs-lg); font-weight: 700; line-height: 1.25; letter-spacing: -0.02em; color: var(--text); }
+.cas-choix p { margin: 0; font-size: var(--fs-base); line-height: 1.55; color: var(--text-dim); text-wrap: pretty; }
+
+/* Résultat et outils, côte à côte */
+.cas-fin { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 1rem + 4vw, 5rem); }
+.cas-fin h2 { font-family: var(--font-display); font-weight: 700; font-size: var(--fs-xl); letter-spacing: -0.025em; margin: 0 0 var(--sp-4); color: var(--text); }
+.cas-fin p { margin: 0 0 var(--sp-4); font-size: var(--fs-lg); line-height: 1.55; color: var(--text-dim); text-wrap: pretty; }
+.cas-fin p a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; font-size: var(--fs-base); }
+.cas-outils { margin: 0; }
+.cas-outils div { display: grid; grid-template-columns: 8.5rem 1fr; gap: var(--sp-4); padding: var(--sp-3) 0; border-top: 1px solid var(--line); }
+.cas-outils div:last-child { border-bottom: 1px solid var(--line); }
+.cas-outils dt { font-size: var(--fs-sm); color: var(--text-muted); line-height: 1.6; }
+.cas-outils dd { margin: 0; font-size: var(--fs-base); color: var(--text); line-height: 1.5; }
+
+.cas-suivant { display: flex; align-items: baseline; justify-content: space-between; gap: var(--sp-6); padding: var(--sp-6) 0; border-block: 1px solid var(--line); color: var(--text); text-decoration: none; }
+.cas-suivant span { font-size: var(--fs-sm); color: var(--text-muted); }
+.cas-suivant strong { font-family: var(--font-display); font-size: var(--fs-xl); letter-spacing: -0.025em; }
+.cas-suivant:hover strong { color: var(--accent); }
+
+@media (max-width: 900px) {
+  .cas-choix { grid-template-columns: 1fr; gap: var(--sp-6); }
+  .cas-fin { grid-template-columns: 1fr; }
+  .cas-ecrans { grid-template-columns: 1fr; }
+}
+@media (max-width: 620px) {
+  .cas .case-cover { margin-bottom: var(--sp-10); }
+  .cas .case-body { padding-bottom: var(--sp-12); }
+  .cas-bloc { padding-bottom: var(--sp-12); }
+  .cas-chiffres { grid-template-columns: 1fr; }
+  .cas-chiffres li, .cas-chiffres li:first-child { border-left: 0; padding: var(--sp-5) 0; }
+  .cas-chiffres li + li { border-top: 1px solid var(--line); }
+  .cas-outils div { grid-template-columns: 1fr; gap: 2px; }
+  .cas-suivant { flex-direction: column; gap: var(--sp-2); }
+}
+@media print {
+  .cas .reveal { opacity: 1 !important; transform: none !important; filter: none !important; }
+  .cas .etape-courte, .cas-choix div, .cas-ecrans, .cas-chiffres, .cas-fin { break-inside: avoid; }
+}
