@@ -415,3 +415,14 @@ a.fcon:hover .fcon-valeur { color: var(--accent); }
   .cas .reveal { opacity: 1 !important; transform: none !important; filter: none !important; }
   .cas .etape-courte, .cas-choix div, .cas-ecrans, .cas-chiffres, .cas-fin { break-inside: avoid; }
 }
+
+/* ---- V9.05 · HTD Trad dans les réalisations (pas de version téléphone : maquette d'ordinateur seule) ---- */
+.work-card .mockup-body[data-project="HTD Trad"]::before {
+  background-image: url("/assets/tiles/htd-trad-ordi.jpg");
+  background-size: cover;
+  background-position: top center;
+}
+/* Grille sur 2 colonnes avec un nombre impair de projets : le dernier est centré */
+@media (max-width: 760px) {
+  #travail .real:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc(50% - 10px); }
+}
